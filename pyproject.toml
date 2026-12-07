@@ -1,3 +1,61 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mecharmory"
+version = "1.0.1"
+description = "Mecharmory - 6-DOF Robotic Arm Motion Studio, Kinematic Simulator and Hardware Serial Streamer."
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "robotics",
+    "6-dof",
+    "robotic-arm",
+    "kinematic-simulator",
+    "pca9685",
+    "rp2040",
+    "serial-streamer",
+    "motion-control",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+    "pyserial",
+]
+
+[project.urls]
+Homepage = "https://github.com/vroncevic/mecharmory"
+Repository = "https://github.com/vroncevic/mecharmory"
+
+[project.scripts]
+mecharmory = "main:main"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["mecharmory*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+mecharmory = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+mecharmory = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

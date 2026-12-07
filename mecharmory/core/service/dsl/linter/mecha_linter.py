@@ -4,7 +4,7 @@
 Module
     mecha_linter.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,7 +24,6 @@ from __future__ import annotations
 from typing import Any
 
 from mecharmory.core.model.kinematics.joint_id import JointId
-from mecharmory.core.model.arm.arm_preset_defaults import ArmPresetDefaults
 from mecharmory.core.model.arm.iarm_model import IArmModel
 from mecharmory.core.model.dsl.ast.mecha_command_type import MechaCommandType
 from mecharmory.core.model.dsl.ast.mecha_instruction import MechaInstruction
@@ -38,10 +37,10 @@ from mecharmory.core.service.dsl.linter.mecha_kinematic_bounds_checker import (
 )
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'

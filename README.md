@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -46,10 +45,9 @@ other information that should be provided before the modules are installed.
 
 [![mecharmory python3 build](https://github.com/vroncevic/mecharmory/actions/workflows/mecharmory_python3_build.yml/badge.svg)](https://github.com/vroncevic/mecharmory/actions/workflows/mecharmory_python3_build.yml)
 
-Currently there are four ways to install package
+Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -75,28 +73,11 @@ cd mecharmory-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/mecharmory-*-py3-none-any.whl
 rm -f get-pip.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/mecharmory/releases)** download and extract release archive.
-
-To install **mecharmory** locate and run setup.py with arguments
-
-```bash
-tar xvzf mecharmory-x.y.z.tar.gz
-cd mecharmory-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -494,7 +475,6 @@ The GUI provides a dedicated tab `[ 📝 Mecha Script Editor ]` alongside `[ �
 * **Kinematic Bounds Linter**: Displays real-time warnings and errors if any commanded angle exceeds physical limits ($J0 \in [0, 180]$, $J1, J2 \in [15, 165]$, $J3 \in [0, 180]$, $J4 \in [15, 165]$, $J5 \in [0, 180]$).
 * **Asynchronous Streaming Runner**: One-click compilation and sequential execution over physical USB CDC or virtual simulator without freezing the UI.
 
-
 ### 📐 Kinematic & Joint Configuration
 
 | Joint ID | Channel | Name | Safe Angle Range | Neutral (Home) | Pulse Width (µs) | Role in Mechanism |
@@ -540,11 +520,11 @@ The GUI provides a dedicated tab `[ 📝 Mecha Script Editor ]` alongside `[ �
 | `mecharmory/core/model/dsl/ast/imecha_instruction.py` | 22 | 0 | 100%|
 | `mecharmory/core/model/dsl/ast/imecha_program.py` | 23 | 0 | 100%|
 | `mecharmory/core/model/dsl/ast/mecha_command_type.py` | 29 | 0 | 100%|
-| `mecharmory/core/model/dsl/ast/mecha_instruction.py` | 34 | 2 | 94%|
+| `mecharmory/core/model/dsl/ast/mecha_instruction.py` | 34 | 0 | 100%|
 | `mecharmory/core/model/dsl/ast/mecha_program.py` | 36 | 0 | 100%|
 | `mecharmory/core/model/dsl/diagnostic/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/model/dsl/diagnostic/imecha_diagnostic.py` | 24 | 0 | 100%|
-| `mecharmory/core/model/dsl/diagnostic/mecha_diagnostic.py` | 39 | 3 | 92%|
+| `mecharmory/core/model/dsl/diagnostic/mecha_diagnostic.py` | 39 | 0 | 100%|
 | `mecharmory/core/model/dsl/diagnostic/mecha_diagnostic_severity.py` | 15 | 0 | 100%|
 | `mecharmory/core/model/dsl/token/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/model/dsl/token/mecha_token.py` | 17 | 0 | 100%|
@@ -557,77 +537,77 @@ The GUI provides a dedicated tab `[ 📝 Mecha Script Editor ]` alongside `[ �
 | `mecharmory/core/model/preset/motion_preset.py` | 15 | 0 | 100%|
 | `mecharmory/core/service/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/service/arm/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/core/service/arm/arm_command_formatter.py` | 29 | 1 | 97%|
-| `mecharmory/core/service/arm/arm_controller_service.py` | 75 | 2 | 97%|
-| `mecharmory/core/service/arm/arm_telemetry_parser.py` | 35 | 3 | 91%|
+| `mecharmory/core/service/arm/arm_command_formatter.py` | 29 | 0 | 100%|
+| `mecharmory/core/service/arm/arm_controller_service.py` | 75 | 0 | 100%|
+| `mecharmory/core/service/arm/arm_telemetry_parser.py` | 35 | 0 | 100%|
 | `mecharmory/core/service/arm/iarm_controller_service.py` | 24 | 0 | 100%|
 | `mecharmory/core/service/dsl/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/service/dsl/compiler/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/core/service/dsl/compiler/imecha_compiler.py` | 14 | 14 | 0%|
-| `mecharmory/core/service/dsl/compiler/mecha_compiler.py` | 138 | 49 | 64%|
+| `mecharmory/core/service/dsl/compiler/imecha_compiler.py` | 14 | 0 | 100%|
+| `mecharmory/core/service/dsl/compiler/mecha_compiler.py` | 138 | 0 | 100%|
 | `mecharmory/core/service/dsl/imecha_dsl_service.py` | 21 | 0 | 100%|
 | `mecharmory/core/service/dsl/lexer/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/core/service/dsl/lexer/imecha_lexer.py` | 14 | 14 | 0%|
-| `mecharmory/core/service/dsl/lexer/mecha_lexer.py` | 53 | 3 | 94%|
+| `mecharmory/core/service/dsl/lexer/imecha_lexer.py` | 14 | 0 | 100%|
+| `mecharmory/core/service/dsl/lexer/mecha_lexer.py` | 53 | 0 | 100%|
 | `mecharmory/core/service/dsl/linter/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/core/service/dsl/linter/imecha_linter.py` | 16 | 16 | 0%|
-| `mecharmory/core/service/dsl/linter/mecha_kinematic_bounds_checker.py` | 33 | 1 | 97%|
-| `mecharmory/core/service/dsl/linter/mecha_linter.py` | 119 | 31 | 74%|
+| `mecharmory/core/service/dsl/linter/imecha_linter.py` | 16 | 0 | 100%|
+| `mecharmory/core/service/dsl/linter/mecha_kinematic_bounds_checker.py` | 33 | 0 | 100%|
+| `mecharmory/core/service/dsl/linter/mecha_linter.py` | 118 | 0 | 100%|
 | `mecharmory/core/service/dsl/mecha_dsl_service.py` | 49 | 0 | 100%|
 | `mecharmory/core/service/dsl/parser/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/core/service/dsl/parser/imecha_parser.py` | 15 | 15 | 0%|
-| `mecharmory/core/service/dsl/parser/mecha_command_parser.py` | 71 | 3 | 96%|
-| `mecharmory/core/service/dsl/parser/mecha_parser.py` | 69 | 8 | 88%|
-| `mecharmory/core/service/engine.py` | 33 | 1 | 97%|
+| `mecharmory/core/service/dsl/parser/imecha_parser.py` | 15 | 0 | 100%|
+| `mecharmory/core/service/dsl/parser/mecha_command_parser.py` | 71 | 0 | 100%|
+| `mecharmory/core/service/dsl/parser/mecha_parser.py` | 69 | 0 | 100%|
+| `mecharmory/core/service/engine.py` | 33 | 0 | 100%|
 | `mecharmory/core/service/firmware/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/core/service/firmware/firmware_command_parser.py` | 89 | 15 | 83%|
-| `mecharmory/core/service/firmware/firmware_simulator.py` | 83 | 7 | 92%|
-| `mecharmory/core/service/firmware/ivirtual_arm_firmware.py` | 16 | 16 | 0%|
+| `mecharmory/core/service/firmware/firmware_command_parser.py` | 89 | 0 | 100%|
+| `mecharmory/core/service/firmware/firmware_simulator.py` | 83 | 0 | 100%|
+| `mecharmory/core/service/firmware/ivirtual_arm_firmware.py` | 16 | 0 | 100%|
 | `mecharmory/core/service/firmware/virtual_arm_firmware.py` | 25 | 0 | 100%|
 | `mecharmory/core/service/iservice.py` | 21 | 0 | 100%|
 | `mecharmory/core/service/serial/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/service/serial/iserial_service.py` | 21 | 0 | 100%|
-| `mecharmory/core/service/serial/serial_listener_hub.py` | 30 | 6 | 80%|
-| `mecharmory/core/service/serial/serial_rx_worker.py` | 38 | 3 | 92%|
-| `mecharmory/core/service/serial/serial_service.py` | 67 | 4 | 94%|
+| `mecharmory/core/service/serial/serial_listener_hub.py` | 30 | 0 | 100%|
+| `mecharmory/core/service/serial/serial_rx_worker.py` | 38 | 0 | 100%|
+| `mecharmory/core/service/serial/serial_service.py` | 67 | 0 | 100%|
 | `mecharmory/core/service/storage/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/service/storage/iarm_storage_service.py` | 17 | 0 | 100%|
 | `mecharmory/core/service/transport/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/core/service/transport/itransport.py` | 17 | 0 | 100%|
-| `mecharmory/engine.py` | 64 | 64 | 0%|
+| `mecharmory/engine.py` | 59 | 0 | 100%|
 | `mecharmory/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/cli/engine.py` | 41 | 9 | 78%|
+| `mecharmory/infrastructure/cli/engine.py` | 43 | 0 | 100%|
 | `mecharmory/infrastructure/cli/icli.py` | 15 | 0 | 100%|
 | `mecharmory/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/cli/setup/bundle.py` | 22 | 1 | 95%|
-| `mecharmory/infrastructure/cli/setup/dep_validator.py` | 36 | 5 | 86%|
+| `mecharmory/infrastructure/cli/setup/bundle.py` | 22 | 0 | 100%|
+| `mecharmory/infrastructure/cli/setup/dep_validator.py` | 37 | 0 | 100%|
 | `mecharmory/infrastructure/cli/setup/dependencies.py` | 18 | 0 | 100%|
 | `mecharmory/infrastructure/cli/setup/factory.py` | 37 | 0 | 100%|
 | `mecharmory/infrastructure/cli/setup/keys.py` | 28 | 0 | 100%|
-| `mecharmory/infrastructure/cli/setup/opt_validator.py` | 36 | 5 | 86%|
+| `mecharmory/infrastructure/cli/setup/opt_validator.py` | 37 | 0 | 100%|
 | `mecharmory/infrastructure/cli/setup/options.py` | 17 | 0 | 100%|
 | `mecharmory/infrastructure/cli/setup/registry.py` | 24 | 0 | 100%|
-| `mecharmory/infrastructure/cli/setup/validator.py` | 43 | 5 | 88%|
+| `mecharmory/infrastructure/cli/setup/validator.py` | 44 | 0 | 100%|
 | `mecharmory/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/command/command.py` | 16 | 0 | 100%|
 | `mecharmory/infrastructure/command/icommand_definition.py` | 14 | 0 | 100%|
 | `mecharmory/infrastructure/command/icommand_executor.py` | 14 | 0 | 100%|
-| `mecharmory/infrastructure/command/studio_command_definition.py` | 24 | 1 | 96%|
-| `mecharmory/infrastructure/command/studio_command_executor.py` | 49 | 26 | 47%|
+| `mecharmory/infrastructure/command/studio_command_definition.py` | 24 | 0 | 100%|
+| `mecharmory/infrastructure/command/studio_command_executor.py` | 49 | 0 | 100%|
 | `mecharmory/infrastructure/communication/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/communication/iserial_port_scanner.py` | 14 | 0 | 100%|
 | `mecharmory/infrastructure/communication/iserial_preferences.py` | 14 | 0 | 100%|
-| `mecharmory/infrastructure/communication/itransport.py` | 17 | 17 | 0%|
-| `mecharmory/infrastructure/communication/serial_port_scanner.py` | 35 | 1 | 97%|
-| `mecharmory/infrastructure/communication/serial_preferences.py` | 51 | 3 | 94%|
-| `mecharmory/infrastructure/communication/serial_transport.py` | 60 | 36 | 40%|
-| `mecharmory/infrastructure/communication/virtual_serial_transport.py` | 67 | 2 | 97%|
+| `mecharmory/infrastructure/communication/itransport.py` | 17 | 0 | 100%|
+| `mecharmory/infrastructure/communication/serial_port_scanner.py` | 35 | 0 | 100%|
+| `mecharmory/infrastructure/communication/serial_preferences.py` | 52 | 0 | 100%|
+| `mecharmory/infrastructure/communication/serial_transport.py` | 60 | 0 | 100%|
+| `mecharmory/infrastructure/communication/virtual_serial_transport.py` | 67 | 0 | 100%|
 | `mecharmory/infrastructure/gui/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/gui/arm/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/gui/arm/arm_control_header.py` | 36 | 0 | 100%|
 | `mecharmory/infrastructure/gui/arm/arm_control_panel.py` | 30 | 0 | 100%|
-| `mecharmory/infrastructure/gui/arm/arm_joint_list.py` | 41 | 1 | 98%|
+| `mecharmory/infrastructure/gui/arm/arm_joint_list.py` | 41 | 0 | 100%|
 | `mecharmory/infrastructure/gui/arm/arm_panel_style.py` | 34 | 0 | 100%|
 | `mecharmory/infrastructure/gui/canvas/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/gui/canvas/arm_background_painter.py` | 17 | 0 | 100%|
@@ -642,57 +622,57 @@ The GUI provides a dedicated tab `[ 📝 Mecha Script Editor ]` alongside `[ �
 | `mecharmory/infrastructure/gui/canvas/arm_tool_painter.py` | 30 | 0 | 100%|
 | `mecharmory/infrastructure/gui/canvas/arm_tube_painter.py` | 27 | 0 | 100%|
 | `mecharmory/infrastructure/gui/console/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/gui/console/console_command_entry.py` | 41 | 6 | 85%|
+| `mecharmory/infrastructure/gui/console/console_command_entry.py` | 41 | 0 | 100%|
 | `mecharmory/infrastructure/gui/console/console_header_toolbar.py` | 36 | 0 | 100%|
-| `mecharmory/infrastructure/gui/console/console_log_viewer.py` | 70 | 25 | 64%|
-| `mecharmory/infrastructure/gui/console/console_panel.py` | 39 | 4 | 90%|
+| `mecharmory/infrastructure/gui/console/console_log_viewer.py` | 70 | 0 | 100%|
+| `mecharmory/infrastructure/gui/console/console_panel.py` | 39 | 0 | 100%|
 | `mecharmory/infrastructure/gui/console/console_panel_style.py` | 51 | 0 | 100%|
 | `mecharmory/infrastructure/gui/dsl/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/gui/dsl/imecha_editor_tab.py` | 18 | 18 | 0%|
-| `mecharmory/infrastructure/gui/dsl/mecha_code_editor.py` | 36 | 3 | 92%|
-| `mecharmory/infrastructure/gui/dsl/mecha_console_view.py` | 38 | 3 | 92%|
-| `mecharmory/infrastructure/gui/dsl/mecha_document_manager.py` | 47 | 28 | 40%|
-| `mecharmory/infrastructure/gui/dsl/mecha_editor_tab.py` | 97 | 28 | 71%|
-| `mecharmory/infrastructure/gui/dsl/mecha_editor_toolbar.py` | 40 | 5 | 88%|
+| `mecharmory/infrastructure/gui/dsl/imecha_editor_tab.py` | 18 | 0 | 100%|
+| `mecharmory/infrastructure/gui/dsl/mecha_code_editor.py` | 36 | 0 | 100%|
+| `mecharmory/infrastructure/gui/dsl/mecha_console_view.py` | 38 | 0 | 100%|
+| `mecharmory/infrastructure/gui/dsl/mecha_document_manager.py` | 47 | 0 | 100%|
+| `mecharmory/infrastructure/gui/dsl/mecha_editor_tab.py` | 97 | 0 | 100%|
+| `mecharmory/infrastructure/gui/dsl/mecha_editor_toolbar.py` | 40 | 0 | 100%|
 | `mecharmory/infrastructure/gui/dsl/mecha_example_catalog.py` | 18 | 0 | 100%|
-| `mecharmory/infrastructure/gui/dsl/mecha_stream_runner.py` | 43 | 21 | 51%|
+| `mecharmory/infrastructure/gui/dsl/mecha_stream_runner.py` | 43 | 0 | 100%|
 | `mecharmory/infrastructure/gui/dsl/mecha_syntax_highlighter.py` | 54 | 0 | 100%|
 | `mecharmory/infrastructure/gui/gui_event_mediator.py` | 70 | 0 | 100%|
-| `mecharmory/infrastructure/gui/gui_window.py` | 100 | 17 | 83%|
+| `mecharmory/infrastructure/gui/gui_window.py` | 100 | 0 | 100%|
 | `mecharmory/infrastructure/gui/gui_window_style.py` | 22 | 0 | 100%|
 | `mecharmory/infrastructure/gui/igui_window.py` | 16 | 0 | 100%|
 | `mecharmory/infrastructure/gui/joint/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/gui/joint/joint_control_widget.py` | 80 | 22 | 72%|
-| `mecharmory/infrastructure/gui/joint/joint_entry_control.py` | 40 | 6 | 85%|
+| `mecharmory/infrastructure/gui/joint/joint_control_widget.py` | 80 | 0 | 100%|
+| `mecharmory/infrastructure/gui/joint/joint_entry_control.py` | 40 | 0 | 100%|
 | `mecharmory/infrastructure/gui/joint/joint_step_buttons.py` | 29 | 0 | 100%|
 | `mecharmory/infrastructure/gui/joint/joint_widget_style.py` | 45 | 0 | 100%|
 | `mecharmory/infrastructure/gui/preset/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/gui/preset/preset_panel.py` | 28 | 0 | 100%|
 | `mecharmory/infrastructure/gui/preset/preset_panel_style.py` | 22 | 0 | 100%|
 | `mecharmory/infrastructure/gui/serial/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/gui/serial/serial_bar.py` | 61 | 9 | 85%|
+| `mecharmory/infrastructure/gui/serial/serial_bar.py` | 61 | 0 | 100%|
 | `mecharmory/infrastructure/gui/serial/serial_panel_style.py` | 51 | 0 | 100%|
-| `mecharmory/infrastructure/gui/serial/serial_port_selector.py` | 60 | 8 | 87%|
-| `mecharmory/infrastructure/gui/serial/serial_status_badge.py` | 32 | 5 | 84%|
+| `mecharmory/infrastructure/gui/serial/serial_port_selector.py` | 60 | 0 | 100%|
+| `mecharmory/infrastructure/gui/serial/serial_status_badge.py` | 32 | 0 | 100%|
 | `mecharmory/infrastructure/gui/theme/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/gui/theme/theme_manager.py` | 29 | 0 | 100%|
 | `mecharmory/infrastructure/gui/workspace/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/infrastructure/gui/workspace/arm_workspace.py` | 45 | 0 | 100%|
 | `mecharmory/infrastructure/storage/__init__.py` | 9 | 0 | 100%|
-| `mecharmory/infrastructure/storage/arm_storage_service.py` | 49 | 1 | 98%|
+| `mecharmory/infrastructure/storage/arm_storage_service.py` | 49 | 0 | 100%|
 | `mecharmory/setup/__init__.py` | 9 | 0 | 100%|
 | `mecharmory/setup/bundle.py` | 23 | 0 | 100%|
-| `mecharmory/setup/config_resolver.py` | 35 | 2 | 94%|
-| `mecharmory/setup/dep_validator.py` | 36 | 5 | 86%|
+| `mecharmory/setup/config_resolver.py` | 35 | 0 | 100%|
+| `mecharmory/setup/dep_validator.py` | 37 | 0 | 100%|
 | `mecharmory/setup/dependencies.py` | 19 | 0 | 100%|
-| `mecharmory/setup/factory.py` | 60 | 1 | 98%|
+| `mecharmory/setup/factory.py` | 60 | 0 | 100%|
 | `mecharmory/setup/keys.py` | 35 | 0 | 100%|
-| `mecharmory/setup/model_resolver.py` | 29 | 1 | 97%|
-| `mecharmory/setup/opt_validator.py` | 36 | 16 | 56%|
+| `mecharmory/setup/model_resolver.py` | 29 | 0 | 100%|
+| `mecharmory/setup/opt_validator.py` | 37 | 0 | 100%|
 | `mecharmory/setup/options.py` | 20 | 0 | 100%|
 | `mecharmory/setup/registry.py` | 24 | 0 | 100%|
-| `mecharmory/setup/validator.py` | 48 | 5 | 90%|
-| **Total** | 5071 | 632 | 88% |
+| `mecharmory/setup/validator.py` | 49 | 0 | 100%|
+| **Total** | 5074 | 0 | 100% |
 
 </details>
 
@@ -724,7 +704,7 @@ Please see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_C
 
 ### 📄 Copyright and licence
 
-Copyright (C) 2026 by [vroncevic.github.io/mecharmory](https://vroncevic.github.io/mecharmory)
+Copyright (C) 2026 - 2027 by [vroncevic.github.io/mecharmory](https://vroncevic.github.io/mecharmory)
 
 **mecharmory** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

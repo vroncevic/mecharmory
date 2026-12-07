@@ -4,7 +4,7 @@
 Module
     virtual_serial_transport_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -29,10 +29,10 @@ from mecharmory.infrastructure.communication.virtual_serial_transport import (
 )
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -79,6 +79,8 @@ class TestVirtualSerialTransport(TestCase):
     def test_get_firmware(self) -> None:
         '''Tests accessing underlying emulator instance.'''
         trans = VirtualSerialTransport()
+        self.assertFalse(trans.write_line('PING'))
+        self.assertIsNone(trans.read_line())
         fw = trans.get_firmware()
         self.assertIsNotNone(fw)
         self.assertEqual(len(fw.get_angles()), 6)

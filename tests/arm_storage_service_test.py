@@ -4,7 +4,7 @@
 Module
     arm_storage_service_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,6 +24,7 @@ from __future__ import annotations
 from os import remove
 from tempfile import NamedTemporaryFile
 from unittest import TestCase, main
+from unittest.mock import patch
 
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.factory import ContextBundleFactory
@@ -31,10 +32,10 @@ from ats_utilities.context.factory import ContextBundleFactory
 from mecharmory.infrastructure.storage.arm_storage_service import ArmStorageService
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -79,6 +80,11 @@ class TestArmStorageService(TestCase):
             loaded = storage.load_config(temp_file.name)
             self.assertEqual(loaded.get('name'), 'TestArm')
             self.assertEqual(loaded.get('speed'), 60.0)
+            with patch(
+                'mecharmory.infrastructure.storage.arm_storage_service.Loader.load_configuration',
+                return_value=['not', 'a', 'dict']
+            ):
+                self.assertEqual(storage.load_config(temp_file.name), {})
         finally:
             remove(temp_file.name)
 
