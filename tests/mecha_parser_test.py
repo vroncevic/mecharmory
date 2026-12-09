@@ -4,7 +4,7 @@
 Module
     mecha_parser_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -22,16 +22,20 @@ Info
 from __future__ import annotations
 
 from unittest import TestCase, main
+from unittest.mock import patch
 
 from mecharmory.core.model.dsl.ast.mecha_command_type import MechaCommandType
+from mecharmory.core.model.dsl.token.mecha_token import MechaToken
+from mecharmory.core.model.dsl.token.mecha_token_type import MechaTokenType
 from mecharmory.core.service.dsl.lexer.mecha_lexer import MechaLexer
+from mecharmory.core.service.dsl.parser.mecha_command_parser import MechaCommandParser
 from mecharmory.core.service.dsl.parser.mecha_parser import MechaParser
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -102,6 +106,42 @@ class TestMechaParser(TestCase):
         self.assertEqual(len(program), 2)
         iter_types = [instr.command_type for instr in program]
         self.assertEqual(iter_types, [MechaCommandType.HOME, MechaCommandType.STOP])
+        self.assertEqual(program.instructions[0].raw_line, 'HOME')
+        self.assertEqual(program.instructions[0].get_param('missing', 'fallback'), 'fallback')
+
+    def test_parser_edge_cases(self) -> None:
+        '''
+            Tests unknown commands, invalid VAR/POINT values, var-in-point, and trailing tokens.
+
+            :exceptions: None.
+        '''
+        source = (
+            'UNKNOWN_CMD 123\n'
+            'VAR GOOD_V 90.0\n'
+            'VAR BAD_V = not_a_float\n'
+            'POINT P_VAR = GOOD_V, 90, 90, 90, 90, 90\n'
+            'POINT P_SHORT = 90, 90\n'
+            'POINT P_BAD = 90, bad, 90, 90, 90, 90\n'
+            'POINT\n'
+        )
+        tokens = self._lexer.tokenize(source=source)
+        program = self._parser.parse(tokens=tokens)
+        self.assertEqual(program.get_variable('GOOD_V'), 90.0)
+        self.assertIsNone(program.get_variable('BAD_V'))
+        self.assertIsNotNone(program.get_point('P_VAR'))
+        self.assertIsNone(program.get_point('P_SHORT'))
+        self.assertIsNone(program.get_point('P_BAD'))
+        self.assertEqual(MechaCommandParser.parse_point_def([]), {})
+
+        # Token tuple without trailing NEWLINE/EOF
+        raw_tok = (MechaToken(MechaTokenType.COMMAND, 'HOME', 1, 1),)
+        prog_no_eof = self._parser.parse(tokens=raw_tok)
+        self.assertEqual(len(prog_no_eof), 1)
+
+        # Empty line token list inside _split_lines output
+        with patch.object(self._parser, '_split_lines', return_value=[[]]):
+            prog_empty_line = self._parser.parse(tokens=())
+            self.assertEqual(len(prog_empty_line), 0)
 
 
 if __name__ == '__main__':

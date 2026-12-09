@@ -4,7 +4,7 @@
 Module
     serial_preferences_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,6 +25,7 @@ from os import remove
 from os.path import exists
 from tempfile import NamedTemporaryFile
 from unittest import TestCase, main
+from unittest.mock import patch
 
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.factory import ContextBundleFactory
@@ -37,10 +38,10 @@ from mecharmory.infrastructure.communication.serial_preferences import (
 )
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -99,6 +100,18 @@ class TestSerialPreferences(TestCase):
             port, baud = prefs.load_preference()
             self.assertEqual(port, '/dev/ttyUSB0')
             self.assertEqual(baud, 57600)
+
+            with patch('mecharmory.infrastructure.communication.serial_preferences.Loader', side_effect=OSError('read err')):
+                self.assertEqual(
+                    prefs.load_preference(),
+                    (SerialPreferences.DEFAULT_PORT, SerialPreferences.DEFAULT_BAUDRATE)
+                )
+
+            with patch('mecharmory.infrastructure.communication.serial_preferences.Storer', side_effect=OSError('write err')):
+                prefs.save_preference('/dev/ttyUSB0', 57600)
+
+            no_ctx_prefs = SerialPreferences(context_bundle=None, filepath=tmp_path)
+            no_ctx_prefs.save_preference('/dev/ttyUSB0', 57600)
         finally:
             if exists(tmp_path):
                 remove(tmp_path)

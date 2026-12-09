@@ -4,7 +4,7 @@
 Module
     arm_controller_service_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -33,10 +33,10 @@ from mecharmory.core.service.arm.arm_controller_service import (
 )
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -111,8 +111,14 @@ class TestArmControllerService(TestCase):
             nonlocal telemetry_notified
             telemetry_notified = True
 
+        def bad_cb() -> None:
+            raise RuntimeError('cb err')
+
+        self.controller.register_telemetry_callback(bad_cb)
         self.controller.register_telemetry_callback(on_telemetry)
-        line = 'STATUS J0:45.00 J1:55.00 J2:65.00 J3:75.00 J4:85.00 J5:95.00 MOVING:1'
+        self.assertTrue(self.controller.query_status())
+        self.controller._on_serial_rx('PONG')
+        line = 'STATUS NOCOLON J0:45.00 J1:bad J2:65.00 J3:75.00 J4:85.00 J5:95.00 MOVING:1'
         self.controller._on_serial_rx(line)
         self.assertTrue(telemetry_notified)
         self.assertEqual(self.model.get_state(JointId.BASE).current_angle, 45.0)

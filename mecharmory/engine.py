@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,17 +27,18 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from mecharmory.setup.bundle import MecharmoryBundle
 from mecharmory.setup.validator import MecharmoryBundleValidator
 from mecharmory.infrastructure.cli.icli import ICLI
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -59,7 +60,7 @@ class Mecharmory(Base):
     '''
 
     _is_initialized: bool
-    _logger: ILogger | None
+    _logger: ILogger
     _cli: ICLI
 
     def __init__(self, bundle: MecharmoryBundle) -> None:
@@ -67,9 +68,9 @@ class Mecharmory(Base):
             Initializes the mecharmory engine with adapters and services.
 
             :param bundle: Mecharmory bundle containing adapters and services.
+            :exceptions: None.
         '''
         self._is_initialized = False
-        self._logger = None
 
         try:
             MecharmoryBundleValidator.validate(bundle)
@@ -86,7 +87,7 @@ class Mecharmory(Base):
                 ] if component
             )
 
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ mecharmory: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:
@@ -101,11 +102,13 @@ class Mecharmory(Base):
 
             :param verbose: Enable verbose logging output.
             :return: True if successful, False otherwise.
+            :exceptions: None.
         '''
+        _ = verbose
         result: Mapping[str, object] = {}
 
         try:
-            if self.is_initialized() and self._logger is not None:
+            if self.is_initialized():
                 self._logger.write_log(INFO, '🔥 Starting execution command...')
                 result = self._cli.run()
                 self._logger.write_log(INFO, '✅ Execution finished!')
@@ -118,25 +121,13 @@ class Mecharmory(Base):
                 self._logger.write_log(INFO, '✅ mecharmory: exiting successfully!')
                 return True
 
-            if self._logger is not None:
-                self._logger.write_log(ERROR, '❌ mecharmory: engine not initialized!')
-            else:
-                stdout.write('❌ mecharmory: engine not initialized!\n')
-
+            stdout.write('❌ mecharmory: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            if self._logger is not None:
-                self._logger.write_log(ERROR, f'❌ mecharmory: {exc}!')
-            else:
-                stdout.write(f'❌ mecharmory: {exc}!\n')
-
+            stdout.write(f'❌ mecharmory: {exc}!\n')
             return False
 
         except Exception as exc:
-            if self._logger is not None:
-                self._logger.write_log(ERROR, f'❌ mecharmory unexpected exception: {exc}!')
-            else:
-                stdout.write(f'❌ mecharmory unexpected exception: {exc}!\n')
-
+            stdout.write(f'❌ mecharmory unexpected exception: {exc}!\n')
             return False

@@ -4,7 +4,7 @@
 Module
     serial_port_scanner_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     mecharmory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -32,10 +32,10 @@ from mecharmory.infrastructure.communication.serial_port_scanner import (
 )
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://github.com/vroncevic/mecharmory'
+__copyright__ = '(C) 2027, https://github.com/vroncevic/mecharmory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/mecharmory/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -87,6 +87,9 @@ class TestSerialPortScanner(TestCase):
         mock_comports.return_value = [port_other, port_pico]
         ports = SerialPortScanner.get_available_ports()
         self.assertEqual(ports, ['/dev/ttyACM0', '/dev/ttyUSB0'])
+
+        mock_comports.side_effect = OSError('scan err')
+        self.assertEqual(SerialPortScanner.get_available_ports(), [])
 
     def test_check_available_port(self) -> None:
         '''Tests checking port availability by name.'''
